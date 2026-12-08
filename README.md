@@ -13,6 +13,7 @@ Web de **demostración** (restaurante, carta, horarios y contacto ficticios) par
 | Horario con estado "Abierto ahora" | El cliente ve al instante si puede ir |
 | Mapa (marcador de ejemplo) | Cómo llegar |
 | Reserva por WhatsApp | Un toque y mensaje ya escrito |
+| Botones 🎨 color y 🔷 forma (abajo a la derecha) | Cambian el aspecto al azar. Cada cambio muestra un código (`C-…` color, `F-…` forma) para saber qué versión le gustó al cliente |
 
 ## Qué más se puede añadir
 
