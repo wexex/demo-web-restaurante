@@ -36,11 +36,10 @@
   .contacto { text-align: center; font-family: system-ui, sans-serif; }
   .contacto a.wa { display: inline-block; background: #25a244; color: #fff; padding: 12px 24px; border-radius: var(--radio); text-decoration: none; font-weight: 600; margin-top: 10px; }
   footer { text-align: center; color: var(--suave); font: 13px system-ui, sans-serif; padding: 22px; }
-  .panel { position: fixed; right: 12px; bottom: 12px; z-index: 20; background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 10px 12px; box-shadow: 0 4px 16px rgba(0,0,0,.15); font: 13px system-ui, sans-serif; display: grid; gap: 8px; color: #222; }
-  .panel div { display: flex; align-items: center; gap: 8px; }
+  .panel { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: #fff; border-top: 1px solid #ddd; padding: 8px 12px; box-shadow: 0 -2px 12px rgba(0,0,0,.12); font: 13px system-ui, sans-serif; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; color: #222; }
   .panel button { cursor: pointer; border: 1px solid #ccc; background: #f6f6f6; border-radius: 6px; padding: 6px 10px; font: 600 13px system-ui, sans-serif; }
   .panel code { background: #eee; padding: 2px 6px; border-radius: 4px; }
-  @media (max-width: 640px) { nav { display: none; } .panel { left: 12px; } }
+  @media (max-width: 640px) { nav { display: none; } .panel { padding: 6px; gap: 6px; } }
 </style>
 </head>
 <body>
@@ -96,11 +95,13 @@
 </section>
 
 <div class="panel" aria-label="Probar estilos de la demo">
-  <div><button id="btn-color">🎨 Cambiar color</button><button id="btn-forma">🔷 Cambiar forma</button></div>
-  <div><code id="codigo">C-b5452a-F-100</code><button id="btn-copiar">📋 Copiar</button></div>
+  <button id="btn-color">🎨 Cambiar color</button>
+  <button id="btn-forma">🔷 Cambiar forma</button>
+  <code id="codigo">C-b5452a-F-100</code>
+  <button id="btn-copiar">📋 Copiar</button>
 </div>
 
-<footer>© <span id="anio"></span> Restaurante El Ejemplo · Demostración</footer>
+<footer style="padding-bottom:64px">© <span id="anio"></span> Restaurante El Ejemplo · Demostración</footer>
 <script>
 document.getElementById("anio").textContent = new Date().getFullYear();
 const bs = document.querySelectorAll("#pestanas button");
