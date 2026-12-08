@@ -96,8 +96,8 @@
 </section>
 
 <div class="panel" aria-label="Probar estilos de la demo">
-  <div><button id="btn-color">🎨 Cambiar color</button><code id="cod-color">C-b5452a</code></div>
-  <div><button id="btn-forma">🔷 Cambiar forma</button><code id="cod-forma">F-100</code></div>
+  <div><button id="btn-color">🎨 Cambiar color</button><button id="btn-forma">🔷 Cambiar forma</button></div>
+  <div><code id="codigo">C-b5452a-F-100</code><button id="btn-copiar">📋 Copiar</button></div>
 </div>
 
 <footer>© <span id="anio"></span> Restaurante El Ejemplo · Demostración</footer>
@@ -110,6 +110,8 @@ bs.forEach(b => b.addEventListener("click", () => {
 }));
 // Cambio aleatorio de color y de forma. Los códigos sirven de referencia para saber qué versión vio el cliente.
 const raiz = document.documentElement.style;
+let codColor = "C-b5452a", codForma = "F-100";
+function mostrarCodigo() { document.getElementById("codigo").textContent = codColor + "-" + codForma; }
 function hex(h, s, l) {
   s /= 100; l /= 100;
   const a = s * Math.min(l, 1 - l), f = n => { const k = (n + h / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, "0"); };
@@ -119,7 +121,8 @@ document.getElementById("btn-color").addEventListener("click", () => {
   const h = Math.floor(Math.random() * 360), c = hex(h, 55, 40);
   raiz.setProperty("--color", c);
   raiz.setProperty("--crema", hex(h, 45, 96));
-  document.getElementById("cod-color").textContent = "C-" + c.slice(1);
+  codColor = "C-" + c.slice(1);
+  mostrarCodigo();
 });
 const RADIOS = ["0px", "6px", "14px", "28px", "40px"];
 const FUENTES = ['Georgia, "Times New Roman", serif', 'system-ui, "Segoe UI", sans-serif', '"Trebuchet MS", Verdana, sans-serif'];
@@ -130,7 +133,14 @@ document.getElementById("btn-forma").addEventListener("click", () => {
   raiz.setProperty("--fuente", FUENTES[t]);
   raiz.setProperty("--alinea", ALINEA[a][0]);
   raiz.setProperty("--pm", ALINEA[a][1]);
-  document.getElementById("cod-forma").textContent = "F-" + r + t + a;
+  codForma = "F-" + r + t + a;
+  mostrarCodigo();
+});
+document.getElementById("btn-copiar").addEventListener("click", async e => {
+  const txt = document.getElementById("codigo").textContent;
+  try { await navigator.clipboard.writeText(txt); e.target.textContent = "✅ Copiado"; }
+  catch (_) { e.target.textContent = "Selecciona y copia"; }
+  setTimeout(() => e.target.textContent = "📋 Copiar", 1500);
 });
 // Abierto/cerrado según el horario de ejemplo (0 = domingo)
 (function () {
